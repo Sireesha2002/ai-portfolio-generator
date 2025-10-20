@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Portfolio Generator - Interactive Prompts</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f8fafc;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #4F46E5;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #374151;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #4F46E5;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .btn {
+            background: #4F46E5;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background: #3730A3;
+        }
+        .example {
+            background: #f3f4f6;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+        .templates {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+        .template-option {
+            padding: 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        .template-option:hover {
+            border-color: #4F46E5;
+            background: #f8fafc;
+        }
+        .template-option.selected {
+            border-color: #4F46E5;
+            background: #eef2ff;
+        }
+        .color-preview {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-left: 10px;
+            border: 2px solid #e5e7eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 AI Portfolio Generator</h1>
+        <p style="text-align: center; color: #6b7280; margin-bottom: 2rem;">
+            Fill out the form below to generate your personalized portfolio website
+        </p>
+
+        <form id="portfolioForm">
+            <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="e.g., Sarah Johnson" required>
+                <div class="example">This will be displayed prominently on your portfolio</div>
+            </div>
+
+            <div class="form-group">
+                <label for="title">Professional Title</label>
+                <input type="text" id="title" name="title" placeholder="e.g., UX Designer & Frontend Developer" required>
+                <div class="example">Your job title or role description</div>
+            </div>
+
+            <div class="form-group">
+                <label for="bio">Short Biography</label>
+                <textarea id="bio" name="bio" placeholder="Tell us about yourself, your passion, and what you do..." required></textarea>
+                <div class="example">A brief description of who you are and what you're passionate about</div>
+            </div>
+
+            <div class="form-group">
+                <label for="skills">Skills & Technologies</label>
+                <input type="text" id="skills" name="skills" placeholder="e.g., React, Python, Figma, Machine Learning" required>
+                <div class="example">Comma-separated list of your skills and technologies</div>
+            </div>
+
+            <div class="form-group">
+                <label for="projects">Projects Description</label>
+                <textarea id="projects" name="projects" placeholder="Describe your projects or write 'none' to generate placeholder projects"></textarea>
+                <div class="example">Describe your key projects, or write 'none' to let AI generate realistic examples</div>
+            </div>
+
+            <div class="form-group">
+                <label>Template Style</label>
+                <div class="templates">
+                    <div class="template-option" data-template="modern">
+                        <strong>Modern</strong><br>
+                        <small>Clean, bold, rounded cards</small>
+                    </div>
+                    <div class="template-option" data-template="serif">
+                        <strong>Serif</strong><br>
+                        <small>Editorial, elegant typography</small>
+                    </div>
+                    <div class="template-option" data-template="dark">
+                        <strong>Dark</strong><br>
+                        <small>Dark theme, high contrast</small>
+                    </div>
+                    <div class="template-option" data-template="grid">
+                        <strong>Grid</strong><br>
+                        <small>Card-heavy, masonry layout</small>
+                    </div>
+                </div>
+                <input type="hidden" id="template" name="template" value="modern">
+            </div>
+
+            <div class="form-group">
+                <label for="accent">Accent Color</label>
+                <input type="color" id="accent" name="accent" value="#4F46E5">
+                <span class="color-preview" id="colorPreview" style="background-color: #4F46E5;"></span>
+                <div class="example">Choose your brand color - this will be used for buttons, links, and highlights</div>
+            </div>
+
+            <div class="form-group">
+                <label for="extra">Extra Instructions (Optional)</label>
+                <textarea id="extra" name="extra" placeholder="Any specific requirements or style preferences..."></textarea>
+                <div class="example">Additional instructions for the AI, like "make it playful" or "focus on accessibility"</div>
+            </div>
+
+            <button type="submit" class="btn">🚀 Generate My Portfolio</button>
+        </form>
+
+        <div id="result" style="margin-top: 2rem; padding: 1rem; background: #f0f9ff; border-radius: 8px; display: none;">
+            <h3>Generated Command:</h3>
+            <pre id="commandOutput" style="background: #1f2937; color: #f9fafb; padding: 1rem; border-radius: 8px; overflow-x: auto;"></pre>
+        </div>
+    </div>
+
+    <script>
+        // Template selection
+        document.querySelectorAll('.template-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.template-option').forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                document.getElementById('template').value = this.dataset.template;
+            });
+        });
+
+        // Set default template
+        document.querySelector('.template-option[data-template="modern"]').classList.add('selected');
+
+        // Color preview
+        document.getElementById('accent').addEventListener('input', function() {
+            document.getElementById('colorPreview').style.backgroundColor = this.value;
+        });
+
+        // Form submission
+        document.getElementById('portfolioForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Generate command
+            const command = `python build_portfolio.py \\
+  --name "${data.name}" \\
+  --title "${data.title}" \\
+  --bio "${data.bio}" \\
+  --skills "${data.skills}" \\
+  --projects "${data.projects || 'none'}" \\
+  --template "${data.template}" \\
+  --accent "${data.accent}" \\
+  --prompt "${data.extra || 'Build a personal website'}" \\
+  --serve`;
+            
+            document.getElementById('commandOutput').textContent = command;
+            document.getElementById('result').style.display = 'block';
+            
+            // Scroll to result
+            document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
+
+
